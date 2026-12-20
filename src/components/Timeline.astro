@@ -1,0 +1,73 @@
+---
+import { experience, education, recognition } from '../data/portfolio.js';
+---
+
+<section id="experience" class="relative py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <h2 class="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-5xl">Experience & education</h2>
+      <p class="mt-4 text-slate-400">Laboratories, competitions and student organizations, in the order they started to matter.</p>
+    </div>
+
+    <div class="mt-14 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-14">
+      <!-- Experience -->
+      <ol class="relative ml-3 border-l border-white/10">
+        {
+          experience.map((e) => (
+            <li class="relative pb-10 pl-8 last:pb-0">
+              <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-violet-400 bg-obsidian shadow-[0_0_16px_2px_rgba(124,58,237,0.8)]"></span>
+              <div class="glass-card p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-lg font-bold tracking-tight text-white">{e.role}</h3>
+                  <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">{e.period}</span>
+                </div>
+                <p class="mt-1 text-sm text-violet-300">{e.org}</p>
+                <ul class="mt-4 space-y-2">
+                  {e.points.map((p) => (
+                    <li class="flex gap-3 text-sm text-slate-400">
+                      <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-500"></span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <!-- Education + recognition -->
+      <div class="space-y-6">
+        <div class="glass-card card-glow p-6">
+          <h3 class="text-sm font-semibold text-white">Education</h3>
+          <ul class="mt-5 space-y-6">
+            {
+              education.map((ed) => (
+                <li class="relative">
+                  <p class="text-xs text-slate-500">{ed.period}</p>
+                  <p class="mt-1 font-semibold text-white">{ed.title}</p>
+                  <p class="text-sm text-violet-300">{ed.org}</p>
+                  <p class="mt-2 text-sm text-slate-400">{ed.note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="glass-card p-6">
+          <h3 class="text-sm font-semibold text-white">Certifications & awards</h3>
+          <ul class="mt-5 space-y-3">
+            {
+              recognition.map((r) => (
+                <li class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
+                  <span class="text-sm text-slate-200">{r.title}</span>
+                  <span class="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-slate-400">{r.type}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

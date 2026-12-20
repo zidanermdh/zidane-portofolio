@@ -1,0 +1,26 @@
+---
+import { profile, contact, asset } from '../data/portfolio.js';
+---
+
+<section id="contact" class="relative px-5 py-20 sm:py-28">
+  <div class="mx-auto max-w-5xl">
+    <div class="glass-card relative px-6 py-16 text-center sm:px-12">
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute left-1/2 top-0 h-64 w-[34rem] -translate-x-1/2 rounded-full bg-violet-core/40 blur-[110px]"></div>
+        <div class="absolute -bottom-24 right-0 h-56 w-56 rounded-full bg-electric/15 blur-[100px]"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-2xl">
+        <h2 class="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{contact.title}</h2>
+        <p class="mt-4 text-pretty text-slate-400">{contact.text}</p>
+
+        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+          <a href={`mailto:${profile.email}`} class="btn btn-primary">Email me</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href={asset(profile.cv)} download class="btn btn-ghost">Download CV ↓</a>
+        </div>
+        <p class="mt-6 text-sm text-slate-500">{profile.email}</p>
+      </div>
+    </div>
+  </div>
+</section>
